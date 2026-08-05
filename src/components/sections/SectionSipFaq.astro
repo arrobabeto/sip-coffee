@@ -1,0 +1,32 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipFaqContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipFaqContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-faq sip-light">
+  <div class="sip-shell">
+    <h2>{translate(content.title, locale)}</h2>
+    <div class="sip-faq-list">
+      {
+        content.questions.map((question) => (
+          <details data-testid="sip-faq-item">
+            <summary>
+              <>
+                <span>{translate(question, locale)}</span>
+                <span aria-hidden="true">＋</span>
+              </>
+            </summary>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

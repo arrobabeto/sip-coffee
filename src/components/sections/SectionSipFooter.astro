@@ -1,0 +1,50 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipFooterContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipFooterContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<footer class="sip-section sip-footer sip-dark">
+  <div class="sip-shell sip-footer-main">
+    <div class="sip-footer-brand">
+      <p>{translate(content.brand, locale)}</p>
+      <div>
+        <strong>{translate(content.eyebrow, locale)}</strong><span
+          >{translate(content.description, locale)}</span
+        >
+      </div>
+    </div>
+    <div class="sip-footer-columns">
+      {
+        content.columns.map((column) => (
+          <section>
+            <h2>{translate(column.title, locale)}</h2>
+            {column.lines.map((line) => (
+              <p>{translate(line, locale)}</p>
+            ))}
+            {column.links.map((link) => (
+              <a href={link.href}>{translate(link.label, locale)}</a>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+  <div class="sip-shell sip-footer-legal">
+    <p>{translate(content.legal, locale)}</p>
+    <div>
+      {
+        content.legalLinks.map((link) => (
+          <a href={link.href}>{translate(link.label, locale)}</a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

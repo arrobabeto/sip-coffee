@@ -1,4 +1,4 @@
-# Orbitype CMS — Astro template guide
+# Orbitype CMS — guía de operación para SIP Coffee Studio
 
 How content flows from Postgres through this Astro site, how to set up Orbitype MCP in Cursor, and how to add sections safely.
 

@@ -1,0 +1,34 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipClosingContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipClosingContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-closing sip-dark">
+  <p class="sip-eyebrow">{translate(content.eyebrow, locale)}</p>
+  <h2>{translate(content.title, locale)}</h2>
+  <div class="sip-closing-actions">
+    {
+      content.actions.map((action, index) => (
+        <a
+          class:list={[
+            index === 0
+              ? "sip-button sip-button-orange"
+              : "sip-text-link-light",
+          ]}
+          href={action.href}
+        >
+          {translate(action.label, locale)}
+          {index > 0 && " →"}
+        </a>
+      ))
+    }
+  </div>
+</section>

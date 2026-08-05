@@ -1,7 +1,20 @@
 {
   "requiredPages": {
     "home": {
-      "components": ["SectionWelcome"]
+      "components": [
+        "SectionSipHero",
+        "SectionSipOrder",
+        "SectionSipValues",
+        "SectionSipBranches",
+        "SectionSipCoffee",
+        "SectionSipMenu",
+        "SectionSipSafeSpace",
+        "SectionSipCommunity",
+        "SectionSipLocations",
+        "SectionSipFaq",
+        "SectionSipClosing",
+        "SectionSipFooter"
+      ]
     }
   }
 }

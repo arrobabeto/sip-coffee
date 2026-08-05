@@ -1,0 +1,29 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipSafeSpaceContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipSafeSpaceContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-safe-space">
+  <img
+    class="sip-cover"
+    src={content.image.src}
+    alt={translate(content.image.alt, locale)}
+  />
+  <div class="sip-scrim"></div>
+  <div class="sip-safe-copy">
+    <h2>{translate(content.title, locale)}</h2>
+    <p>{translate(content.description, locale)}</p>
+    <blockquote>{translate(content.quote, locale)}</blockquote>
+    <a class="sip-text-link-light" href={content.cta.href}
+      >{translate(content.cta.label, locale)} →</a
+    >
+  </div>
+</section>

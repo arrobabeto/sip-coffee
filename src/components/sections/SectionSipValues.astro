@@ -1,0 +1,44 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipValuesContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipValuesContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-values sip-dark">
+  <header class="sip-values-header sip-shell">
+    <p class="sip-eyebrow sip-eyebrow-rule">
+      {translate(content.eyebrow, locale)}
+    </p>
+    <h2>{translate(content.title, locale)}</h2>
+    <p class="sip-body">{translate(content.description, locale)}</p>
+  </header>
+  {
+    content.panels.map((panel) => (
+      <article class="sip-value-panel">
+        <img
+          class="sip-cover"
+          src={panel.image.src}
+          alt={translate(panel.image.alt, locale)}
+        />
+        <div class="sip-scrim" />
+        <div class="sip-value-copy">
+          <p class="sip-value-number">{translate(panel.number, locale)}</p>
+          <h3>{translate(panel.title, locale)}</h3>
+          <p>{translate(panel.description, locale)}</p>
+        </div>
+      </article>
+    ))
+  }
+  <div class="sip-values-cta">
+    <a class="sip-text-link-light" href={content.cta.href}
+      >{translate(content.cta.label, locale)}</a
+    >
+  </div>
+</section>

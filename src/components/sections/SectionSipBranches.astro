@@ -1,0 +1,48 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipBranchesContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipBranchesContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-branches sip-light">
+  <header class="sip-shell sip-section-header">
+    <h2>{translate(content.title, locale)}</h2>
+    <p class="sip-body">{translate(content.description, locale)}</p>
+  </header>
+  <div class="sip-shell sip-branch-grid">
+    {
+      content.branches.map((branch) => (
+        <article class="sip-branch-card">
+          <img
+            class="sip-cover"
+            src={branch.image.src}
+            alt={translate(branch.image.alt, locale)}
+          />
+          <div class="sip-branch-overlay">
+            <h3>{translate(branch.name, locale)}</h3>
+            <div class="sip-branch-data">
+              <p>
+                <b>{translate(branch.addressLabel, locale)}</b>
+                {translate(branch.address, locale)}
+              </p>
+              <p>
+                <b>{translate(branch.hoursLabel, locale)}</b>
+                {translate(branch.hours, locale)}
+              </p>
+              <a href={branch.cta.href}>
+                {translate(branch.cta.label, locale)} →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
