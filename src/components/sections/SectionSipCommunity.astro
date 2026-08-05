@@ -1,0 +1,39 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipCommunityContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipCommunityContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-community sip-light">
+  <header class="sip-shell sip-section-header">
+    <p class="sip-eyebrow sip-eyebrow-rule">
+      {translate(content.eyebrow, locale)}
+    </p>
+    <h2>{translate(content.title, locale)}</h2>
+  </header>
+  <div class="sip-shell sip-community-grid">
+    {
+      content.items.map((item) => (
+        <article>
+          <p class="sip-eyebrow">{translate(item.eyebrow, locale)}</p>
+          <h3>{translate(item.title, locale)}</h3>
+          <p>{translate(item.description, locale)}</p>
+        </article>
+      ))
+    }
+  </div>
+  <div class="sip-shell sip-row-links">
+    {
+      content.actions.map((action) => (
+        <a href={action.href}>{translate(action.label, locale)} →</a>
+      ))
+    }
+  </div>
+</section>

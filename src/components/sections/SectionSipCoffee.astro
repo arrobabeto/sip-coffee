@@ -1,0 +1,53 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipCoffeeContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipCoffeeContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-coffee sip-dark">
+  <header class="sip-shell sip-section-header">
+    <p class="sip-eyebrow sip-eyebrow-rule">
+      {translate(content.eyebrow, locale)}
+    </p>
+    <h2>{translate(content.title, locale)}</h2>
+    <p class="sip-body">{translate(content.description, locale)}</p>
+  </header>
+  <div class="sip-shell sip-coffee-grid">
+    <article class="sip-coffee-card">
+      <header>
+        <h3>{translate(content.cardTitle, locale)}</h3><span
+          >{translate(content.badge, locale)}</span
+        >
+      </header>
+      <dl>
+        {
+          content.facts.map((fact) => (
+            <div>
+              <dt>
+                {translate(fact.label, locale)}{" "}
+                {fact.status && <em>{translate(fact.status, locale)}</em>}
+              </dt>
+              <dd>{translate(fact.value, locale)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="sip-coffee-note">
+        <h4>{translate(content.ctaTitle, locale)}</h4>
+        <p>{translate(content.ctaText, locale)}</p>
+      </div>
+    </article>
+    <img
+      class="sip-coffee-image"
+      src={content.image.src}
+      alt={translate(content.image.alt, locale)}
+    />
+  </div>
+</section>

@@ -1,5 +1,7 @@
 # Deployment
 
+Esta guía aplica al repositorio `arrobabeto/sip-coffee`. El dominio de producción todavía debe definirse; no promuevas un despliegue mientras `PUBLIC_SITE_URL` conserve el valor local de `.env.example`.
+
 ## Render modes
 
 | Mode               | Command                 | Pages                      | APIs                                                                                            |
@@ -44,7 +46,7 @@ Both modes must pass in CI (`pnpm run build:server` and `pnpm run build:static`)
 ```js
 export default async function (payload) {
   const secret = process.env.REVALIDATE_SECRET // or hardcode via Workflow secrets
-  const site = "https://www.example.com"
+  const site = "https://dominio-de-sip.example"
   const row = Array.isArray(payload) ? (payload[1] ?? payload[0]) : payload
   const tags = ["cms"]
   if (row?.id) tags.push(`page:${row.id}`)
@@ -76,6 +78,6 @@ See blueprint §18.4 and [preview-promote.md](preview-promote.md). Minimum:
 - [ ] `/api/**` not cached
 - [ ] Workflow revalidation works (or documented as deferred)
 - [ ] Schema installed via CLI only (`cms:install` / `cms:seed`)
-- [ ] No client / third-party names in the template repo (clones may brand)
+- [ ] No quedan valores genéricos ni datos de negocio marcados como `VALIDAR`
 
 Also see [vercel-linking.md](vercel-linking.md) for reproducible Vercel linking without committing `.vercel/`.

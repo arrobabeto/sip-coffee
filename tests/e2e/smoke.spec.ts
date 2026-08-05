@@ -1,17 +1,20 @@
 import { expect, test } from "@playwright/test"
 
 test.describe("smoke", () => {
-  test("home renders welcome section", async ({ page }) => {
+  test("home renders the SIP hero", async ({ page }) => {
     const response = await page.goto("/")
     expect(response?.status()).toBe(200)
-    await expect(page.getByTestId("section-welcome")).toBeVisible()
-    await expect(page.getByTestId("welcome-heading")).toBeVisible()
+    await expect(page.getByTestId("section-sip-hero")).toBeVisible()
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Cafetería",
+    )
   })
 
-  test("welcome accordion expands the second step", async ({ page }) => {
+  test("SIP FAQ expands the second question", async ({ page }) => {
     await page.goto("/")
-    const details = page.getByTestId("welcome-step")
-    await expect(details.first()).toHaveAttribute("open", "")
+    const details = page.getByTestId("sip-faq-item")
+    await expect(details).toHaveCount(5)
+    await expect(details.first()).not.toHaveAttribute("open", "")
     await details.nth(1).locator("summary").click()
     await expect(details.nth(1)).toHaveAttribute("open", "")
   })

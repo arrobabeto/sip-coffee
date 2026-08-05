@@ -1,0 +1,34 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipOrderContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipOrderContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-order sip-light">
+  <div class="sip-shell sip-order-grid">
+    <div>
+      <p class="sip-eyebrow">{translate(content.eyebrow, locale)}</p>
+      <h2>{translate(content.title, locale)}</h2>
+      <p class="sip-body">{translate(content.description, locale)}</p>
+    </div>
+    <div class="sip-order-actions">
+      <div>
+        {
+          content.actions.map((action) => (
+            <a class="sip-button sip-button-orange" href={action.href}>
+              {translate(action.label, locale)}
+            </a>
+          ))
+        }
+      </div>
+      <p>{translate(content.note, locale)}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipHeroContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipHeroContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+const brand = translate(content.brand, locale)
+---
+
+<section class="sip-section sip-hero" data-testid="section-sip-hero">
+  <img
+    class="sip-cover"
+    src={content.image.src}
+    alt={translate(content.image.alt, locale)}
+    loading="eager"
+  />
+  <div class="sip-scrim"></div>
+  <nav class="sip-hero-nav" aria-label="Principal">
+    <a class="sip-brand" href="/">
+      <span class="sip-logo-mark">{brand.slice(0, 1)}</span>
+      <span>{brand}</span>
+    </a>
+    <div class="sip-nav-links">
+      {
+        content.navLinks.map((link) => (
+          <a href={link.href}>{translate(link.label, locale)}</a>
+        ))
+      }
+      <a
+        class="sip-button sip-button-outline-light sip-login"
+        href={content.login.href}
+      >
+        {translate(content.login.label, locale)}
+      </a>
+    </div>
+  </nav>
+  <div class="sip-hero-content">
+    <p class="sip-kicker">{translate(content.kicker, locale)}</p>
+    <h1>
+      <span>{translate(content.titleTop, locale)}</span>
+      <span>{translate(content.titleBottom, locale)}</span>
+    </h1>
+    <p class="sip-hero-description">{translate(content.description, locale)}</p>
+    <div class="sip-actions">
+      {
+        content.actions.map((action, index) => (
+          <a
+            class:list={[
+              "sip-button",
+              index === 0 && "sip-button-orange",
+              index === 1 && "sip-button-outline-light",
+              index === 2 && "sip-text-link-light",
+            ]}
+            href={action.href}
+          >
+            {translate(action.label, locale)}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <div class="sip-hero-footer">
+    <p><span aria-hidden="true">◆</span> {translate(content.trust, locale)}</p>
+    <div class="sip-social" aria-label="Redes sociales">
+      <span>ig</span><span>f</span>
+    </div>
+  </div>
+</section>

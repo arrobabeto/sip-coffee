@@ -1,0 +1,43 @@
+---
+import { translate } from "~/lib/i18n"
+import type { SipLocationsContent } from "~/lib/sip-homepage-schemas"
+import type { Locale } from "~/config/locales"
+
+interface Props {
+  content: SipLocationsContent
+  locale: Locale
+}
+
+const { content, locale } = Astro.props
+---
+
+<section class="sip-section sip-locations sip-dark">
+  <div class="sip-shell">
+    <h2>{translate(content.title, locale)}</h2>
+    <div class="sip-location-grid">
+      {
+        content.locations.map((location) => (
+          <article>
+            <h3>{translate(location.name, locale)}</h3>
+            <div class="sip-location-copy">
+              <p>{translate(location.address, locale)}</p>
+              <p>{translate(location.hours, locale)}</p>
+            </div>
+            <div class="sip-map">
+              <img
+                src={location.image.src}
+                alt={translate(location.image.alt, locale)}
+              />
+              <a
+                class="sip-button sip-button-outline-light"
+                href={location.cta.href}
+              >
+                {translate(location.cta.label, locale)}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
